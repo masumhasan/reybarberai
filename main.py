@@ -13,6 +13,11 @@ import numpy as np
 from typing import Optional
 from bson import ObjectId
 
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
+
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException, Query
 from pydantic import BaseModel
 from PIL import Image
@@ -373,4 +378,6 @@ async def debug_db():
 
 if __name__ == "__main__":
     import uvicorn
+import utils.transport
+import utils.session
     uvicorn.run("main:app", host="0.0.0.0", port=8081, reload=True)
